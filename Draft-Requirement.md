@@ -294,6 +294,4 @@ graph TD
     Audit -->|Store| AuditDB[Audit MongoDB]
     Broker -->|Deliver| Report[Reporting Service]
     Report -->|Build| ReportDB[Report MongoDB]
-    Metrics[Prometheus] -->|Visualize| Dashboard[Grafana]
-    Trace[OpenTelemetry + Jaeger] -->|Trace| Dashboard
 ```
