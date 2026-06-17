@@ -67,7 +67,6 @@ Format of OrderCreated event:
 - Response time < 200ms
 - Event published successfully
 
----
 
 ## FR-002 Payment Processing
 
@@ -108,10 +107,8 @@ Format of PaymentFailed event:
 events
 
 ### Success Criteria
-
 - No synchronous dependency with Order API
 
----
 
 ## FR-003 Inventory Reservation
 
@@ -147,8 +144,6 @@ Format of InventoryFailed event:
 }
 ```
 
----
-
 ## FR-004 Notification Delivery
 
 The system shall:
@@ -161,43 +156,33 @@ The system shall:
 
 asynchronously
 
-
----
-
 ## FR-005 Audit Logging
 
 The system shall:
-
 - Capture all business events
 - Store immutable audit records
 
----
 
 ## FR-006 Reporting
 
 The system shall:
-
 - Build read models from events
 - Support operational dashboards
 - Support business reporting
 
----
 
 ## FR-007 API Rate Limiting
 
 The system shall:
-
 - Protect APIs from abuse
 - Enforce request quotas
 
 using Redis
 
----
 
 ## FR-008 Idempotency
 
 The system shall:
-
 - Prevent duplicate requests
 - Prevent duplicate event processing
 
