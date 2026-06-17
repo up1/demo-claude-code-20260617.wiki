@@ -274,3 +274,26 @@ sequenceDiagram
 
     Metrics-->>Dashboard: Visualize metrics
 ``` 
+
+## Service diagram in mermaid format
+
+```mermaid
+graph TD
+    API[API Gateway] -->|HTTP| Order[Order Service]
+    Order -->|Store| OrderDB[Order MongoDB]
+    Order -->|Publish| Broker[RabbitMQ]
+    Broker -->|Deliver| Payment[Payment Service]
+    Payment -->|Store| PaymentDB[Payment MongoDB]
+    Payment -->|Publish| Broker
+    Broker -->|Deliver| Inventory[Inventory Service]
+    Inventory -->|Store| InventoryDB[Inventory MongoDB]
+    Inventory -->|Publish| Broker
+    Broker -->|Deliver| Notify[Notification Service]
+    Notify -->|Send| External[Email/SMS/Push]
+    Broker -->|Deliver| Audit[Audit Logging Service]
+    Audit -->|Store| AuditDB[Audit MongoDB]
+    Broker -->|Deliver| Report[Reporting Service]
+    Report -->|Build| ReportDB[Report MongoDB]
+    Metrics[Prometheus] -->|Visualize| Dashboard[Grafana]
+    Trace[OpenTelemetry + Jaeger] -->|Trace| Dashboard
+```
